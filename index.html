@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bright Ads Naming Tool</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/dist/tabler-icons.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --s0:#f0ede8;--s1:#f7f5f2;--s2:#fff;
+  --tp:#1a1a18;--ts:#5a5955;--tm:#9a9894;
+  --tsu:#276130;--td:#a32d2d;
+  --b:rgba(30,28,25,.12);--bs:rgba(30,28,25,.22);
+  --ba:#378add;--bsu:#639922;--bd:#e24b4a;
+  --bgd:#fcebeb;--fa:#378add;
+  --r:8px;
+  --ff:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --fm:'SF Mono','Fira Code',monospace;
+}
+@media(prefers-color-scheme:dark){:root{
+  --s0:#1a1917;--s1:#232220;--s2:#2e2c2a;
+  --tp:#f0ede8;--ts:#a8a5a0;--tm:#6a6865;
+  --tsu:#97c459;--td:#f09595;
+  --b:rgba(240,237,232,.10);--bs:rgba(240,237,232,.20);
+  --bgd:#501313;--fa:#85b7eb;
+}}
+body{font-family:var(--ff);background:var(--s0);color:var(--tp);min-height:100vh;padding:2rem 1rem}
+.page{max-width:780px;margin:0 auto}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.title{font-size:20px;font-weight:500}
+.toggle{display:flex;border:.5px solid var(--bs);border-radius:var(--r);overflow:hidden}
+.tbtn{font-size:12px;font-weight:500;font-family:var(--ff);padding:7px 18px;background:none;border:none;color:var(--ts);cursor:pointer}
+.tbtn.on{background:var(--s2);color:var(--tp)}
+.slbl{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);margin:0 0 8px}
+.card{background:var(--s2);border:.5px solid var(--b);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:10px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cnum{font-size:12px;font-weight:500;color:var(--tm)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:12px;color:var(--ts);font-weight:500}
+input[type=text],select{font-family:var(--ff);font-size:13px;color:var(--tp);background:var(--s2);border:.5px solid var(--bs);border-radius:var(--r);padding:8px 10px;width:100%;outline:none;appearance:none}
+input[type=text]:focus,select:focus{border-color:var(--ba);box-shadow:0 0 0 3px rgba(55,138,221,.12)}
+input:disabled{background:var(--s1);color:var(--tm);cursor:default}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9894' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+select option{background:var(--s2);color:var(--tp)}
+select optgroup{font-size:11px;color:var(--tm)}
+.cr{display:flex;align-items:center;gap:6px;margin-top:5px}
+.cr input[type=checkbox]{width:14px;height:14px;accent-color:var(--fa);cursor:pointer;flex-shrink:0;margin:0}
+.cr label{font-size:12px;color:var(--ts);cursor:pointer;margin:0}
+.dact{display:flex;align-items:center;justify-content:flex-end;margin-top:5px}
+.nsbtn{font-size:11px;font-family:var(--ff);background:none;border:.5px solid var(--bs);border-radius:var(--r);color:var(--ts);cursor:pointer;padding:3px 8px}
+.nsbtn:hover{background:var(--s1);color:var(--tp)}
+.nsrow{display:none;gap:5px;margin-top:5px}
+.nsrow input{font-size:12px;padding:5px 8px;min-width:160px}
+.nsrow select{font-size:12px;padding:5px 8px;width:auto;flex-shrink:0}
+.nsrow button{font-size:12px;font-family:var(--ff);background:none;border:.5px solid var(--bs);border-radius:var(--r);color:var(--ts);cursor:pointer;padding:5px 10px;white-space:nowrap}
+.nsrow button:hover{background:var(--s1);color:var(--tp)}
+.rmbtn{font-size:12px;font-family:var(--ff);background:none;border:none;color:var(--tm);cursor:pointer;padding:2px 8px;border-radius:var(--r)}
+.rmbtn:hover{color:var(--td);background:var(--bgd)}
+.colh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr) 32px;gap:8px;margin-bottom:6px;padding:0 2px}
+.colh span{font-size:12px;color:var(--ts);font-weight:500}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr) 32px;gap:8px;align-items:start;margin-bottom:10px}
+.vrow:last-child{margin-bottom:0}
+.rmicon{width:32px;height:36px;background:none;border:.5px solid var(--b);border-radius:var(--r);color:var(--tm);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px}
+.rmicon:hover{color:var(--td);border-color:var(--bd);background:var(--bgd)}
+.bact{display:flex;gap:8px;margin-bottom:1rem}
+.addbtn{font-size:13px;font-family:var(--ff);background:none;border:.5px solid var(--bs);border-radius:var(--r);color:var(--ts);cursor:pointer;padding:8px 16px;flex:1}
+.addbtn:hover,.addsm:hover{background:var(--s1);color:var(--tp)}
+.addsm{font-size:13px;font-family:var(--ff);background:none;border:.5px solid var(--bs);border-radius:var(--r);color:var(--ts);cursor:pointer;padding:7px 14px}
+.genbtn{font-size:13px;font-weight:500;font-family:var(--ff);background:var(--s2);border:.5px solid var(--bs);border-radius:var(--r);color:var(--tp);cursor:pointer;padding:8px 16px;flex:2}
+.genbtn:hover{background:var(--s1)}
+.genbtn:active,.addbtn:active,.addsm:active,.nsbtn:active,.rmicon:active,.rmbtn:active{transform:scale(.97)}
+.divhr{border:none;border-top:.5px solid var(--b);margin:0 0 1.5rem}
+.og{background:var(--s1);border:.5px solid var(--b);border-radius:12px;padding:1rem 1.25rem;margin-bottom:10px}
+.ol{font-size:11px;font-weight:500;color:var(--tm);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+.or{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.or:last-child{margin-bottom:0}
+.dim{font-size:11px;font-weight:500;color:var(--tm);min-width:32px}
+.oname{font-size:12px;color:var(--tp);font-family:var(--fm);background:var(--s2);border:.5px solid var(--b);border-radius:var(--r);padding:7px 10px;flex:1;word-break:break-all}
+.cpbtn{font-size:12px;font-family:var(--ff);background:var(--s2);border:.5px solid var(--bs);border-radius:var(--r);color:var(--ts);cursor:pointer;padding:6px 14px;white-space:nowrap}
+.cpbtn:hover{background:var(--s1);color:var(--tp)}
+.cpbtn.done{color:var(--tsu);border-color:var(--bsu)}
+.empty{font-size:13px;color:var(--tm);text-align:center;padding:2rem}
+.hidden{display:none}
+@media(max-width:600px){
+  .g3{grid-template-columns:1fr 1fr}
+  .colh,.vrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 32px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top-bar">
+  <span class="title">Bright Ads Naming Tool</span>
+  <div class="toggle">
+    <button class="tbtn on" id="btn-s" onclick="setMode('s')">Single</button>
+    <button class="tbtn" id="btn-b" onclick="setMode('b')">Batch</button>
+  </div>
+</div>
+
+<div id="ms">
+  <div id="scards"></div>
+  <div class="bact">
+    <button class="addbtn" onclick="addCard()">+ Add another ad</button>
+    <button class="genbtn" onclick="genAll()">Generate all ad names</button>
+  </div>
+  <hr class="divhr"/>
+  <div id="sout"><div class="empty">Fill in the fields above and hit generate.</div></div>
+</div>
+
+<div id="mb" class="hidden">
+  <p class="slbl">Base fields — shared across all ads</p>
+  <div class="card">
+    <div class="g3" style="margin-bottom:12px">
+      <div class="fg"><label>Year</label><input type="text" id="by" value="2026"/></div>
+      <div class="fg"><label>Designer</label><select id="bd"><option value="">Select...</option><option>Alexa</option><option>Gabby</option><option>Cloe</option><option>Mar</option></select></div>
+      <div class="fg"><label>Ad concept</label><input type="text" id="bc" placeholder="e.g. FLATLAY"/></div>
+    </div>
+    <div class="g3">
+      <div class="fg"><label>Format</label><select id="bf"><option value="">Select...</option><option>IMG</option><option>GIF</option><option>VIDEO</option></select></div>
+      <div class="fg"><label>Quality</label><select id="bq"><option value="">Select...</option><option value="CAMPAIGN">Campaign</option><option value="UGC">UGC</option><option value="IN-HOUSE">In House</option><option value="CAMPAIGN BTS">Campaign BTS</option><option value="STUDIO">Studio</option><option value="STUDIO BTS">Studio BTS</option></select></div>
+      <div class="fg"><label>Any text?</label><select id="bt"><option value="">Select...</option><option value="WITH TEXT">With text</option><option value="NO TEXT">No text</option></select></div>
+    </div>
+  </div>
+  <p class="slbl" style="margin-top:1.25rem">Variable fields — one row per ad</p>
+  <div class="card">
+    <div class="colh"><span>Handle</span><span>Bikini set style</span><span>Bikini print</span><span></span></div>
+    <div id="vrows"></div>
+    <div style="margin-top:10px"><button class="addsm" onclick="addVRow()">+ Add row</button></div>
+  </div>
+  <div class="bact" style="margin-top:1rem">
+    <button class="genbtn" onclick="genBatch()">Generate all ad names</button>
+  </div>
+  <hr class="divhr"/>
+  <div id="bout"><div class="empty">Fill in the fields above and hit generate.</div></div>
+</div>
+</div>
+
+<script>
+let sc=0,vc=0;
+
+let styles=[
+  "ANYA SET","AZURA SET","BALI SET","BLAIRE SET","CAPRI SET","DEMI SET",
+  "ELISE SET","EMMA SET","FIONA SET","FREDDIE ONE PIECE","FREYA SET",
+  "GEMMA SET","HANA SET","INDIE SET","LILY SET","LOLA SET","MARIA SET",
+  "MELODY SET","NIA SET","ODESSA ONE PIECE","PENNY SET","POPPY SET",
+  "ROSA SET","RUBY ONE PIECE","SIENNA SHORTS","SOFIE SET","VALENTINA SET",
+  "ZARA SET","ZOE SET"
+];
+
+const PRINT_CATS = {
+  "Florals": ["A Tropical Night","Afternoon Tea","Azure","Blue Floral","Botanica","Bouquet","Casabella","Cherry Blossom","Citrus Floral","Eclipse","Eclipse Pink","Euphoria","Fantasy","Fiore","Florence","Heaven","La Marina","Lagoon Bloom","Luminisce","Meadow","Midnight Bloom","Night Floral","Oasis","Ocean Dream","Paradise","Paradise Blue","Paradise Pink","Peppermint","Peppermint Pink","Pink Slipper","Rosé","Rosebud","Rosette","Sky Purple","Spring","Sun Kissed","Sunset","Tidal","Waterloo"],
+  "Stripes": ["Amalfi","Belize","Bondi","Cappuccino","Caspian","Horizon","Lemon Drop","Long Island","Malibu","Pink Horizon","Positano","Raspberry","Sorbet","Sorrento","Tonic","Venus","Wildflower"],
+  "Polka Dots": ["Dotty","Green Tea","Honey Dew","Jelly Bean","Sweetener"],
+  "Geometric/Gingham/Plaid": ["Barbados","Bonita","Dirty Martini","Mirage","Nautica","On The Rocks","Picnic"],
+  "Classics": ["Black","Blue","Brown","Bubble Gum","Dark Purple","Lavender","Lilac","Navy","Olive","Pink Lemonade","Ruby","Sky","White","Yellow"],
+  "Other": ["Amore","Aqua Floral","Berry Bliss","Cinnamon Spice","Flamenco","Flashdance","Flashdance Blue","Flashdance Neon","Leopard","Matcha","Moon River","Pinot Noir","Primavera","Sweet Honey","Sweet Safari","Sweetheart","Tropic Leopard","Tropique"]
+};
+
+let extraPrints = {};
+
+function styleOpts(sel){
+  return '<option value="">Select style...</option>'+
+    styles.map(s=>'<option value="'+s+'"'+(s===sel?' selected':'')+'>'+s+'</option>').join('');
+}
+
+function printOpts(sel){
+  let html='<option value="">Select print...</option>';
+  Object.entries(PRINT_CATS).forEach(([cat,items])=>{
+    const all=[...items,...(extraPrints[cat]||[])].sort();
+    html+='<optgroup label="'+cat+'">';
+    all.forEach(p=>{html+='<option value="'+p.toUpperCase()+'"'+(p.toUpperCase()===sel?' selected':'')+'>'+p+'</option>';});
+    html+='</optgroup>';
+  });
+  return html;
+}
+
+function printCatOpts(){
+  return Object.keys(PRINT_CATS).map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+}
+
+function refreshStyleSels(){
+  document.querySelectorAll('.ssel').forEach(el=>{const v=el.value;el.innerHTML=styleOpts(v);});
+}
+
+function refreshPrintSels(){
+  document.querySelectorAll('.psel').forEach(el=>{const v=el.value;el.innerHTML=printOpts(v);});
+}
+
+function showNS(uid){const r=document.getElementById('nsr-'+uid);r.style.display='flex';r.querySelector('input').focus();}
+function showNP(uid){const r=document.getElementById('npr-'+uid);r.style.display='flex';r.querySelector('input').focus();}
+
+function commitStyle(uid){
+  const inp=document.getElementById('nsi-'+uid);
+  const sel=document.getElementById('ss-'+uid);
+  const v=inp.value.trim().toUpperCase();
+  if(!v)return;
+  if(!styles.includes(v)){styles.push(v);styles.sort();refreshStyleSels();}
+  sel.value=v;inp.value='';
+  document.getElementById('nsr-'+uid).style.display='none';
+}
+
+function commitPrint(uid){
+  const inp=document.getElementById('npi-'+uid);
+  const catSel=document.getElementById('npc-'+uid);
+  const sel=document.getElementById('ps-'+uid);
+  const v=inp.value.trim();
+  const cat=catSel.value;
+  if(!v||!cat)return;
+  const vup=v.toUpperCase();
+  if(!extraPrints[cat])extraPrints[cat]=[];
+  const allInCat=[...PRINT_CATS[cat],...extraPrints[cat]].map(x=>x.toUpperCase());
+  if(!allInCat.includes(vup))extraPrints[cat].push(v);
+  refreshPrintSels();
+  sel.value=vup;
+  inp.value='';
+  document.getElementById('npr-'+uid).style.display='none';
+}
+
+function onMixedStyle(uid){
+  const cb=document.getElementById('mx-'+uid),sel=document.getElementById('ss-'+uid);
+  sel.disabled=cb.checked;if(cb.checked)sel.value='';
+}
+
+function onMixedPrint(uid){
+  const cb=document.getElementById('mp-'+uid),sel=document.getElementById('ps-'+uid);
+  sel.disabled=cb.checked;if(cb.checked)sel.value='';
+}
+
+function getStyle(uid){
+  const cb=document.getElementById('mx-'+uid);
+  if(cb&&cb.checked)return'MIXED SET';
+  const s=document.getElementById('ss-'+uid);return s?s.value:'';
+}
+
+function getPrint(uid){
+  const cb=document.getElementById('mp-'+uid);
+  if(cb&&cb.checked)return'MIXED PRINT';
+  const s=document.getElementById('ps-'+uid);return s?s.value:'';
+}
+
+function sw(uid){
+  return '<select class="ssel" id="ss-'+uid+'">'+styleOpts('')+'</select>'+
+    '<div class="dact"><button class="nsbtn" onclick="showNS(\''+uid+'\')">+ New style</button></div>'+
+    '<div class="cr"><input type="checkbox" id="mx-'+uid+'" onchange="onMixedStyle(\''+uid+'\')"/><label for="mx-'+uid+'">Mixed set</label></div>'+
+    '<div class="nsrow" id="nsr-'+uid+'">'+
+      '<input type="text" id="nsi-'+uid+'" placeholder="e.g. NOVA SET" onkeydown="if(event.key===\'Enter\')commitStyle(\''+uid+'\')"/>'+
+      '<button onclick="commitStyle(\''+uid+'\')">Add</button>'+
+    '</div>';
+}
+
+function pw(uid){
+  return '<select class="psel" id="ps-'+uid+'">'+printOpts('')+'</select>'+
+    '<div class="dact"><button class="nsbtn" onclick="showNP(\''+uid+'\')">+ New print</button></div>'+
+    '<div class="cr"><input type="checkbox" id="mp-'+uid+'" onchange="onMixedPrint(\''+uid+'\')"/><label for="mp-'+uid+'">Mixed print</label></div>'+
+    '<div class="nsrow" id="npr-'+uid+'">'+
+      '<input type="text" id="npi-'+uid+'" placeholder="Print name" onkeydown="if(event.key===\'Enter\')commitPrint(\''+uid+'\')"/>'+
+      '<select id="npc-'+uid+'">'+printCatOpts()+'</select>'+
+      '<button onclick="commitPrint(\''+uid+'\')">Add</button>'+
+    '</div>';
+}
+
+function setMode(m){
+  document.getElementById('ms').classList.toggle('hidden',m!=='s');
+  document.getElementById('mb').classList.toggle('hidden',m!=='b');
+  document.getElementById('btn-s').classList.toggle('on',m==='s');
+  document.getElementById('btn-b').classList.toggle('on',m==='b');
+}
+
+const DOPT='<option value="">Select...</option><option>Alexa</option><option>Gabby</option><option>Cloe</option><option>Mar</option>';
+const FOPT='<option value="">Select...</option><option>IMG</option><option>GIF</option><option>VIDEO</option>';
+const QOPT='<option value="">Select...</option><option value="CAMPAIGN">Campaign</option><option value="UGC">UGC</option><option value="IN-HOUSE">In House</option><option value="CAMPAIGN BTS">Campaign BTS</option><option value="STUDIO">Studio</option><option value="STUDIO BTS">Studio BTS</option>';
+const TOPT='<option value="">Select...</option><option value="WITH TEXT">With text</option><option value="NO TEXT">No text</option>';
+
+function addCard(){
+  sc++;const id=sc,su='s'+id,pu='p'+id;
+  const d=document.createElement('div');d.className='card';d.id='sc-'+id;
+  d.innerHTML=
+    (id>1?'<div class="ch"><span class="cnum">Ad '+id+'</span><button class="rmbtn" onclick="document.getElementById(\'sc-'+id+'\').remove()">Remove</button></div>':'')+
+    '<div class="g3" style="margin-bottom:12px">'+
+      '<div class="fg"><label>Year</label><input type="text" id="sy-'+id+'" value="2026"/></div>'+
+      '<div class="fg"><label>Designer</label><select id="sd-'+id+'">'+DOPT+'</select></div>'+
+      '<div class="fg"><label>Ad concept</label><input type="text" id="sc2-'+id+'" placeholder="e.g. FLATLAY"/></div>'+
+    '</div>'+
+    '<div class="g3" style="margin-bottom:12px">'+
+      '<div class="fg"><label>Format</label><select id="sf-'+id+'">'+FOPT+'</select></div>'+
+      '<div class="fg"><label>Quality</label><select id="sq-'+id+'">'+QOPT+'</select></div>'+
+      '<div class="fg"><label>Influencer handle</label>'+
+        '<input type="text" id="sh-'+id+'" placeholder="@handle"/>'+
+        '<div class="cr"><input type="checkbox" id="snh-'+id+'" onchange="nh(\'sh-'+id+'\',\'snh-'+id+'\')"/><label for="snh-'+id+'">No handle</label></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="g3">'+
+      '<div class="fg"><label>Bikini set style</label>'+sw(su)+'</div>'+
+      '<div class="fg"><label>Bikini print</label>'+pw(pu)+'</div>'+
+      '<div class="fg"><label>Any text?</label><select id="st-'+id+'">'+TOPT+'</select></div>'+
+    '</div>';
+  document.getElementById('scards').appendChild(d);
+}
+
+function nh(ii,ci){const cb=document.getElementById(ci),ip=document.getElementById(ii);if(!ip)return;if(cb.checked){ip.value='@n/a';ip.disabled=true;}else{ip.value='';ip.disabled=false;}}
+function vnh(id){const cb=document.getElementById('vnh-'+id),ip=document.getElementById('vh-'+id);if(!ip)return;if(cb.checked){ip.value='@n/a';ip.disabled=true;}else{ip.value='';ip.disabled=false;}}
+
+function fh(v){if(!v||!v.trim())return null;const t=v.trim();return t.startsWith('@')?t:'@'+t;}
+function dims(f){return(f||'').toUpperCase()==='VIDEO'?['4x5','9x16']:['1x1','9x16'];}
+
+function mk(yr,des,con,fmt,qlt,hdl,sty,prt,txt,dim){
+  const p=[yr,des,con,fmt,qlt];const h=fh(hdl);if(h)p.push(h);
+  p.push(sty,prt,txt,dim);return p.filter(Boolean).join('_');
+}
+
+function rg(yr,des,con,fmt,qlt,hdl,sty,prt,txt,uid){
+  const ds=dims(fmt),h=fh(hdl);
+  const lbl=[des||null,con||null,h,sty||null,prt||null].filter(Boolean).join(' · ')||'Ad';
+  let html='<div class="og"><div class="ol">'+lbl+'</div>';
+  ds.forEach((dim,di)=>{
+    const name=mk(yr,des,con,fmt,qlt,hdl,sty,prt,txt,dim);
+    const nid='n-'+uid+'-'+di;
+    html+='<div class="or"><span class="dim">'+dim+'</span><div class="oname" id="'+nid+'">'+name+'</div><button class="cpbtn" onclick="cp(\''+nid+'\',this)">Copy</button></div>';
+  });
+  return html+'</div>';
+}
+
+function genAll(){
+  const cards=document.querySelectorAll('#scards .card'),out=document.getElementById('sout');
+  if(!cards.length){out.innerHTML='<div class="empty">No ads to generate.</div>';return;}
+  let html='';
+  cards.forEach(el=>{
+    const id=el.id.replace('sc-',''),su='s'+id,pu='p'+id;
+    const g=fid=>(document.getElementById(fid+id)||{}).value||'';
+    html+=rg(g('sy-').trim(),g('sd-'),g('sc2-').trim().toUpperCase(),g('sf-').toUpperCase(),g('sq-').toUpperCase(),g('sh-').trim(),getStyle(su),getPrint(pu),g('st-').toUpperCase(),id);
+  });
+  out.innerHTML=html;
+}
+
+function addVRow(){
+  vc++;const id=vc,su='vs'+id,pu='vp'+id;
+  const d=document.createElement('div');d.className='vrow';d.id='vr-'+id;
+  d.innerHTML=
+    '<div class="fg" style="gap:4px"><input type="text" id="vh-'+id+'" placeholder="@handle"/><div class="cr"><input type="checkbox" id="vnh-'+id+'" onchange="vnh('+id+')"/><label for="vnh-'+id+'">No handle</label></div></div>'+
+    '<div class="fg" style="gap:4px">'+sw(su)+'</div>'+
+    '<div class="fg" style="gap:4px">'+pw(pu)+'</div>'+
+    '<button class="rmicon" onclick="document.getElementById(\'vr-'+id+'\').remove()" aria-label="Remove"><i class="ti ti-x"></i></button>';
+  document.getElementById('vrows').appendChild(d);
+}
+
+function genBatch(){
+  const g=id=>(document.getElementById(id)||{}).value||'';
+  const yr=g('by').trim(),des=g('bd'),con=g('bc').trim().toUpperCase();
+  const fmt=g('bf').toUpperCase(),qlt=g('bq').toUpperCase(),txt=g('bt').toUpperCase();
+  const rows=document.querySelectorAll('.vrow'),out=document.getElementById('bout');
+  if(!rows.length){out.innerHTML='<div class="empty">Add at least one row.</div>';return;}
+  let html='';
+  rows.forEach(el=>{
+    const id=el.id.replace('vr-',''),su='vs'+id,pu='vp'+id;
+    const hdl=(document.getElementById('vh-'+id)||{}).value||'';
+    html+=rg(yr,des,con,fmt,qlt,hdl,getStyle(su),getPrint(pu),txt,id);
+  });
+  out.innerHTML=html;
+}
+
+function cp(id,btn){
+  navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>{
+    btn.textContent='Copied!';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('done');},2000);
+  });
+}
+
+addCard();addVRow();
+</script>
+</body>
+</html>

@@ -120,8 +120,8 @@ select optgroup{font-size:11px;color:var(--tm)}
     <div class="g3">
       <div class="fg"><label>Format</label><select id="bf"><option value="">Select...</option><option>IMG</option><option>GIF</option><option>VIDEO</option></select></div>
       <div class="fg"><label>Quality</label><select id="bq"><option value="">Select...</option><option value="CAMPAIGN">Campaign</option><option value="UGC">UGC</option><option value="IN-HOUSE">In House</option><option value="CAMPAIGN BTS">Campaign BTS</option><option value="STUDIO">Studio</option><option value="STUDIO BTS">Studio BTS</option></select></div>
-      <div class="fg"><label>Any text?</label><select id="bt"><option value="">Select...</option><option value="WITH TEXT">With text</option><option value="NO TEXT">No text</option></select></div>
     </div>
+    <div style="margin-top:12px"><div class="cr"><input type="checkbox" id="bt"/><label for="bt">With text</label></div></div>
   </div>
   <p class="slbl" style="margin-top:1.25rem">Variable fields — one row per ad</p>
   <div class="card">
@@ -134,7 +134,6 @@ select optgroup{font-size:11px;color:var(--tm)}
   </div>
   <hr class="divhr"/>
   <div id="bout"><div class="empty">Fill in the fields above and hit generate.</div></div>
-</div>
 </div>
 
 <script>
@@ -150,10 +149,10 @@ let styles=[
 ];
 
 const PRINT_CATS = {
-  "Florals": ["A Tropical Night","Afternoon Tea","Azure","Blue Floral","Botanica","Bouquet","Casabella","Cherry Blossom","Citrus Floral","Eclipse","Eclipse Pink","Euphoria","Fantasy","Fiore","Florence","Heaven","La Marina","Lagoon Bloom","Luminisce","Meadow","Midnight Bloom","Night Floral","Oasis","Ocean Dream","Paradise","Paradise Blue","Paradise Pink","Peppermint","Peppermint Pink","Pink Slipper","Rosé","Rosebud","Rosette","Sky Purple","Spring","Sun Kissed","Sunset","Tidal","Waterloo"],
-  "Stripes": ["Amalfi","Belize","Bondi","Cappuccino","Caspian","Horizon","Lemon Drop","Long Island","Malibu","Pink Horizon","Positano","Raspberry","Sorbet","Sorrento","Tonic","Venus","Wildflower"],
+  "Florals": ["A Tropical Night","Afternoon Tea","Azure","Blue Floral","Botanica","Bouquet","Casabella","Cherry Blossom","Citrus Floral","Eclipse","Eclipse Pink","Euphoria","Fantasy","Fiore","Florence","Heaven","La Marina","Lagoon Bloom","Luminisce","Meadow","Midnight Bloom","Night Floral","Oasis","Ocean Dream","Paradise","Paradise Blue","Paradise Pink","Peppermint","Peppermint Pink","Pink Slipper","Rosé","Rosebud","Rosette","Sky Purple","Spring","Sun Kissed","Sunset","Tidal","Waterloo","Wildflower"],
+  "Stripes": ["Amalfi","Belize","Bondi","Cappuccino","Caspian","Horizon","Lemon Drop","Long Island","Malibu","Pink Horizon","Positano","Raspberry","Sorbet","Sorrento","Tonic","Venus"],
   "Polka Dots": ["Dotty","Green Tea","Honey Dew","Jelly Bean","Sweetener"],
-  "Geometric/Gingham/Plaid": ["Barbados","Bonita","Dirty Martini","Mirage","Nautica","On The Rocks","Picnic"],
+  "Geometric/Gingham/Plaid": ["Barbados","Bonita","Dirty Martini","Mirage","Nautica","On The Rocks","Picnic Date"],
   "Classics": ["Black","Blue","Brown","Bubble Gum","Dark Purple","Lavender","Lilac","Navy","Olive","Pink Lemonade","Ruby","Sky","White","Yellow"],
   "Other": ["Amore","Aqua Floral","Berry Bliss","Cinnamon Spice","Flamenco","Flashdance","Flashdance Blue","Flashdance Neon","Leopard","Matcha","Moon River","Pinot Noir","Primavera","Sweet Honey","Sweet Safari","Sweetheart","Tropic Leopard","Tropique"]
 };
@@ -266,12 +265,13 @@ function setMode(m){
   document.getElementById('mb').classList.toggle('hidden',m!=='b');
   document.getElementById('btn-s').classList.toggle('on',m==='s');
   document.getElementById('btn-b').classList.toggle('on',m==='b');
+  if(m==='b' && document.querySelectorAll('.vrow').length===0) addVRow();
 }
 
 const DOPT='<option value="">Select...</option><option>Alexa</option><option>Gabby</option><option>Cloe</option><option>Mar</option>';
 const FOPT='<option value="">Select...</option><option>IMG</option><option>GIF</option><option>VIDEO</option>';
 const QOPT='<option value="">Select...</option><option value="CAMPAIGN">Campaign</option><option value="UGC">UGC</option><option value="IN-HOUSE">In House</option><option value="CAMPAIGN BTS">Campaign BTS</option><option value="STUDIO">Studio</option><option value="STUDIO BTS">Studio BTS</option>';
-const TOPT='<option value="">Select...</option><option value="WITH TEXT">With text</option><option value="NO TEXT">No text</option>';
+// TOPT removed — using checkbox now
 
 function addCard(){
   sc++;const id=sc,su='s'+id,pu='p'+id;
@@ -294,7 +294,7 @@ function addCard(){
     '<div class="g3">'+
       '<div class="fg"><label>Bikini set style</label>'+sw(su)+'</div>'+
       '<div class="fg"><label>Bikini print</label>'+pw(pu)+'</div>'+
-      '<div class="fg"><label>Any text?</label><select id="st-'+id+'">'+TOPT+'</select></div>'+
+      '<div class="fg"><label>&nbsp;</label><div class="cr" style="margin-top:4px"><input type="checkbox" id="st-'+id+'"/><label for="st-'+id+'">With text</label></div></div>'+
     '</div>';
   document.getElementById('scards').appendChild(d);
 }
@@ -303,7 +303,7 @@ function nh(ii,ci){const cb=document.getElementById(ci),ip=document.getElementBy
 function vnh(id){const cb=document.getElementById('vnh-'+id),ip=document.getElementById('vh-'+id);if(!ip)return;if(cb.checked){ip.value='@n/a';ip.disabled=true;}else{ip.value='';ip.disabled=false;}}
 
 function fh(v){if(!v||!v.trim())return null;const t=v.trim();return t.startsWith('@')?t:'@'+t;}
-function dims(f){return(f||'').toUpperCase()==='VIDEO'?['4x5','9x16']:['1x1','9x16'];}
+function dims(f){return(f||'').toUpperCase()==='VIDEO'?['4x5','9x16']:['1x1','4x5','9x16'];}
 
 function mk(yr,des,con,fmt,qlt,hdl,sty,prt,txt,dim){
   const p=[yr,des,con,fmt,qlt];const h=fh(hdl);if(h)p.push(h);
@@ -329,7 +329,7 @@ function genAll(){
   cards.forEach(el=>{
     const id=el.id.replace('sc-',''),su='s'+id,pu='p'+id;
     const g=fid=>(document.getElementById(fid+id)||{}).value||'';
-    html+=rg(g('sy-').trim(),g('sd-'),g('sc2-').trim().toUpperCase(),g('sf-').toUpperCase(),g('sq-').toUpperCase(),g('sh-').trim(),getStyle(su),getPrint(pu),g('st-').toUpperCase(),id);
+    html+=rg(g('sy-').trim(),g('sd-'),g('sc2-').trim().toUpperCase(),g('sf-').toUpperCase(),g('sq-').toUpperCase(),g('sh-').trim(),getStyle(su),getPrint(pu),((document.getElementById('st-'+id)||{}).checked?'WITH TEXT':''),id);
   });
   out.innerHTML=html;
 }
@@ -348,7 +348,8 @@ function addVRow(){
 function genBatch(){
   const g=id=>(document.getElementById(id)||{}).value||'';
   const yr=g('by').trim(),des=g('bd'),con=g('bc').trim().toUpperCase();
-  const fmt=g('bf').toUpperCase(),qlt=g('bq').toUpperCase(),txt=g('bt').toUpperCase();
+  const fmt=g('bf').toUpperCase(),qlt=g('bq').toUpperCase();
+  const txt=(document.getElementById('bt')||{}).checked?'WITH TEXT':'';
   const rows=document.querySelectorAll('.vrow'),out=document.getElementById('bout');
   if(!rows.length){out.innerHTML='<div class="empty">Add at least one row.</div>';return;}
   let html='';
@@ -367,7 +368,8 @@ function cp(id,btn){
   });
 }
 
-addCard();addVRow();
+addCard();
 </script>
+</div>
 </body>
 </html>
